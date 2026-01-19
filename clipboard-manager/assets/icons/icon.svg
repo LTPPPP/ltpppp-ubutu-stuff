@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Clipboard body -->
+  <rect x="96" y="64" width="320" height="400" rx="24" ry="24" fill="#1a1a2e"/>
+  <rect x="96" y="64" width="320" height="400" rx="24" ry="24" fill="none" stroke="#4facfe" stroke-width="12"/>
+  
+  <!-- Clipboard clip -->
+  <rect x="176" y="32" width="160" height="64" rx="8" ry="8" fill="#16213e" stroke="#4facfe" stroke-width="8"/>
+  <circle cx="256" cy="64" r="16" fill="#4facfe"/>
+  
+  <!-- Lines representing text -->
+  <rect x="144" y="160" width="224" height="16" rx="8" fill="#4facfe"/>
+  <rect x="144" y="200" width="180" height="16" rx="8" fill="#4facfe" opacity="0.7"/>
+  <rect x="144" y="240" width="200" height="16" rx="8" fill="#4facfe" opacity="0.5"/>
+  
+  <!-- Image placeholder -->
+  <rect x="144" y="290" width="224" height="140" rx="12" fill="#0f3460"/>
+  <circle cx="200" cy="340" r="20" fill="#00f2fe"/>
+  <polygon points="144,430 240,350 320,400 368,360 368,430 144,430" fill="#4facfe" opacity="0.6"/>
+</svg>

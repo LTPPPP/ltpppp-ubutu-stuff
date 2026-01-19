@@ -1,0 +1,61 @@
+appId: com.ltpppp.ltpaste
+productName: LTPaste
+copyright: Copyright © 2024 LTPPPP
+
+directories:
+  output: dist-electron
+  buildResources: assets
+
+files:
+  - dist/**/*
+  - assets/**/*
+  - "!node_modules/**/*"
+  - node_modules/better-sqlite3/**/*
+  - node_modules/bindings/**/*
+  - node_modules/electron-store/**/*
+  - node_modules/xxhash-wasm/**/*
+  - node_modules/file-uri-to-path/**/*
+
+extraResources:
+  - from: assets/
+    to: assets/
+    filter:
+      - "**/*"
+
+linux:
+  target:
+    - target: deb
+      arch:
+        - x64
+    - target: AppImage
+      arch:
+        - x64
+  icon: assets/icons
+  category: Utility
+  maintainer: ltpppp@ltpaste.dev
+  synopsis: Clipboard History Manager by LTPPPP
+  description: "LTPaste - A simple clipboard history manager for Linux. Save text and image clipboard history, quick search, and more."
+  
+  asarUnpack:
+    - "**/*.node"
+    - "node_modules/better-sqlite3"
+
+deb:
+  depends:
+    - libgtk-3-0
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0
+    - libuuid1
+    - libsecret-1-0
+  priority: optional
+  compression: xz
+
+appImage:
+  artifactName: LTPaste-${version}.${ext}
+
+asar: true
+compression: maximum

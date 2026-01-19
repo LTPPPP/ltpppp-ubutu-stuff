@@ -1,0 +1,38 @@
+#!/bin/bash
+# Post-installation script for .deb package
+
+set -e
+
+# Install polkit rule
+POLKIT_RULE="/etc/polkit-1/rules.d/99-thermal-controller.rules"
+if [ -f "$POLKIT_RULE" ]; then
+    echo "Installing polkit rule..."
+    cp "$POLKIT_RULE" /etc/polkit-1/rules.d/99-thermal-controller.rules
+    chmod 644 /etc/polkit-1/rules.d/99-thermal-controller.rules
+    chown root:root /etc/polkit-1/rules.d/99-thermal-controller.rules
+fi
+
+# Create desktop entry (if needed)
+DESKTOP_FILE="/usr/share/applications/laptop-thermal-controller.desktop"
+if [ ! -f "$DESKTOP_FILE" ]; then
+    echo "Creating desktop entry..."
+    cat > "$DESKTOP_FILE" << EOF
+[Desktop Entry]
+Name=Laptop Thermal Controller
+Comment=Control laptop temperature and fans
+Exec=/usr/bin/laptop-thermal-controller
+Icon=laptop-thermal-controller
+Terminal=false
+Type=Application
+Categories=System;Settings;
+EOF
+    chmod 644 "$DESKTOP_FILE"
+    chown root:root "$DESKTOP_FILE"
+    update-desktop-database /usr/share/applications/ 2>/dev/null || true
+fi
+
+echo "Laptop Thermal Controller installed successfully!"
+echo ""
+echo "Note: Fan control requires appropriate permissions."
+echo "For ThinkPad users, ensure /proc/acpi/ibm/fan is accessible."
+echo "For other laptops, consider using fancontrol (from pwmconfig)."

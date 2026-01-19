@@ -1,0 +1,9 @@
+// Polkit rule for Laptop Thermal Controller
+// This file should be placed in /etc/polkit-1/rules.d/
+
+polkit.addRule(function(action, subject) {
+    if (action.id == "com.laptop-thermal-controller.fan-control" &&
+        subject.isInGroup("users")) {
+        return polkit.Result.YES;
+    }
+});

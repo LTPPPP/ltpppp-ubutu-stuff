@@ -1,0 +1,92 @@
+{
+  "name": "laptop-thermal-controller",
+  "productName": "Laptop Thermal Controller",
+  "version": "1.0.0",
+  "description": "Advanced laptop temperature and fan control for Ubuntu",
+  "author": {
+    "name": "Laptop Thermal Controller",
+    "email": "support@example.com"
+  },
+  "homepage": "https://github.com/example/laptop-thermal-controller",
+  "main": "dist-electron/main/main/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:electron && concurrently \"npm run dev:vite\" \"npm run dev:electron\"",
+    "dev:vite": "vite",
+    "dev:electron": "wait-on tcp:5173 && cross-env NODE_ENV=development electron .",
+    "build": "npm run build:vite && npm run build:electron",
+    "build:vite": "vite build",
+    "build:electron": "tsc -p tsconfig.main.json",
+    "build:deb": "electron-builder --linux deb",
+    "preview": "vite preview",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "recharts": "^2.10.3",
+    "lucide-react": "^0.294.0",
+    "better-sqlite3": "^9.2.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@types/node": "^20.10.5",
+    "@types/better-sqlite3": "^7.6.8",
+    "@typescript-eslint/eslint-plugin": "^6.14.0",
+    "@typescript-eslint/parser": "^6.14.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.16",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "eslint": "^8.55.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.5",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.3.6",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.8",
+    "vite-plugin-electron": "^0.28.1",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.laptop-thermal-controller.app",
+    "productName": "Laptop Thermal Controller",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/main/**/*",
+      "dist-electron/preload/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "executableName": "thermal",
+      "target": [
+        "deb"
+      ],
+      "category": "System",
+      "icon": "assets/icon.png",
+      "desktop": {
+        "Name": "Laptop Thermal Controller",
+        "Comment": "Control laptop temperature and fans",
+        "Categories": "System;Settings;",
+        "StartupNotify": true
+      }
+    },
+    "deb": {
+      "depends": [
+        "lm-sensors"
+      ]
+    },
+    "extraMetadata": {
+      "scripts": {
+        "postinst": "packaging/postinst",
+        "postrm": "packaging/postrm"
+      }
+    }
+  }
+}

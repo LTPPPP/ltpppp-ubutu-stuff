@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-electron/
+*.log
+.DS_Store
+*.deb
+.vscode/
+.idea/
+*.swp
+*.swo

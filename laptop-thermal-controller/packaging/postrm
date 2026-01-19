@@ -1,0 +1,21 @@
+#!/bin/bash
+# Post-removal script for .deb package
+
+set -e
+
+# Remove polkit rule
+POLKIT_RULE="/etc/polkit-1/rules.d/99-thermal-controller.rules"
+if [ -f "$POLKIT_RULE" ]; then
+    echo "Removing polkit rule..."
+    rm -f "$POLKIT_RULE"
+fi
+
+# Remove desktop entry
+DESKTOP_FILE="/usr/share/applications/laptop-thermal-controller.desktop"
+if [ -f "$DESKTOP_FILE" ]; then
+    echo "Removing desktop entry..."
+    rm -f "$DESKTOP_FILE"
+    update-desktop-database /usr/share/applications/ 2>/dev/null || true
+fi
+
+echo "Laptop Thermal Controller removed successfully."
